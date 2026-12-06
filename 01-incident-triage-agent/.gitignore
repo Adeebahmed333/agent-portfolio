@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+data/*.jsonl
+data/report.*
+data/results.json
+data/*.sqlite
+data/hard/
+data/*-offline/
+data/*-anthropic/
+data/*.log

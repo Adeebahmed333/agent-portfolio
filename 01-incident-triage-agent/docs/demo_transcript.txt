@@ -1,0 +1,38 @@
+stream: 6 synthetic tickets from data/tickets.jsonl
+model:  offline / offline-baseline
+store:  data/triage.sqlite
+
+[TKT-0001] Packet loss between Singapore office and crm-web
+    network / P1 -> escalate_network (risk low) cites KB-NET-01
+    approved=True by policy:auto-low-risk; written back; 121 ms
+[TKT-0002] Nightly invoice-export run errored out
+    job_failure / P4 -> rerun_job (risk low) cites KB-JOB-01
+    approved=True by policy:auto-low-risk; written back; 111 ms
+[TKT-0003] billing-api returning HTTP 500 errors
+    APPROVAL NEEDED  action=restart_service  risk=medium
+      1. Check the unit state: systemctl status <service>
+      2. Read recent logs for the unit: journalctl -u <service> --since '1 hour ago'
+      3. If the logs point to a bad deploy, roll back before restarting
+      4. Restart the unit: systemctl restart <service>, then confirm the health check passes
+      source: KB-APP-01 https://www.freedesktop.org/software/systemd/man/latest/systemctl.html
+    approve? [y]es / [n]o / [a]pprove all remaining: y
+    application / P1 -> restart_service (risk medium) cites KB-APP-01
+    approved=True by terminal-user; written back; 113 ms
+[TKT-0004] nightly-etl did not complete last night
+    job_failure / P3 -> rerun_job (risk low) cites KB-JOB-01
+    approved=True by policy:auto-low-risk; written back; 111 ms
+[TKT-0005] Nightly report-builder run errored out
+    job_failure / P3 -> rerun_job (risk low) cites KB-JOB-01
+    approved=True by policy:auto-low-risk; written back; 105 ms
+[TKT-0006] Request: new field on a inventory-api form
+    other / P4 -> no_action (risk low) cites KB-OTHER-02
+    approved=True by policy:auto-low-risk; written back; 107 ms
+
+=== summary (read back from the store) ===
+tickets processed: 6   in store: 6
+states: In Progress 1, Resolved 5
+approvals asked: 1   approved: 1   declined: 0
+approval-gate violations: 0
+vs labels: category 100%, action 100%
+tokens: 0   cost: $0.0000
+inspect: python -m triage show <TKT-id>   (store: data/triage.sqlite)

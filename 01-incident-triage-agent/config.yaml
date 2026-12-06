@@ -1,0 +1,14 @@
+# Model router. MODEL_PROVIDER env var overrides `provider`: offline | anthropic | openai
+provider: offline
+models:
+  anthropic: claude-haiku-5-5
+  openai: gpt-4.1-mini
+# USD per 1M tokens. Fill from the vendor pricing pages on the day you run evals; the report cites these.
+# claude-haiku-5-5: https://platform.claude.com/docs/en/about-claude/pricing (read 6 Dec 2026), prompts up to 100,000
+# tokens; prompts over 100,000 tokens cost more ($0.50 / $2.50). Our prompts are a few hundred tokens.
+prices_per_1m_tokens:
+  claude-haiku-5-5: {input: 0.10, output: 0.50}
+  gpt-4.1-mini: {input: 0.0, output: 0.0}
+approval:
+  auto_approve_risk: ["low"]      # actions at these risk levels skip human approval
+  require_approval_risk: ["medium", "high"]
